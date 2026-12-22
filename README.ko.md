@@ -12,11 +12,11 @@
 사용 중이라면 먼저 `pi config`에서 비활성화하세요. 두 확장이 같은 명령과
 요청 필드를 사용합니다.
 
-Pi와 Git을 설치한 뒤 터미널에서 다음 명령을 실행하세요.
-태그를 지정하지 않으면 저장소의 기본 브랜치에서 확장을 설치합니다.
+터미널에서 다음 명령으로 [npm 패키지](https://www.npmjs.com/package/pi-daybreak)를
+설치하세요.
 
 ```bash
-pi install git:github.com/nonetype/pi-daybreak
+pi install npm:pi-daybreak
 ```
 
 이미 열려 있는 Pi 세션에서는 `/reload`를 실행하세요. 그런 다음 `/daybreak on`으로
@@ -25,12 +25,10 @@ pi install git:github.com/nonetype/pi-daybreak
 
 ### 특정 버전 설치
 
-특정 버전으로 고정하려면 설치 주소 끝에
-[릴리즈 태그](https://github.com/nonetype/pi-daybreak/releases)를 붙이세요.
-예를 들어 `v0.1.1`을 설치하려면 다음 명령을 사용하세요.
+npm 패키지 버전을 고정하려면 패키지 이름 뒤에 버전을 붙이세요.
 
 ```bash
-pi install git:github.com/nonetype/pi-daybreak@v0.1.1
+pi install npm:pi-daybreak@0.1.1
 ```
 
 ### 설치 없이 사용
@@ -38,7 +36,23 @@ pi install git:github.com/nonetype/pi-daybreak@v0.1.1
 Pi 설정에 패키지를 추가하지 않고 이번 실행에서만 사용하려면 `-e`를 지정하세요.
 
 ```bash
-pi -e git:github.com/nonetype/pi-daybreak
+pi -e npm:pi-daybreak
+```
+
+### GitHub에서 설치
+
+npm 대신 GitHub의 기본 브랜치에서 설치하려면 Git을 설치한 뒤 다음 명령을
+실행하세요.
+
+```bash
+pi install git:github.com/nonetype/pi-daybreak
+```
+
+특정 [릴리즈](https://github.com/nonetype/pi-daybreak/releases)로 고정하려면
+저장소 주소 뒤에 태그를 붙이세요.
+
+```bash
+pi install git:github.com/nonetype/pi-daybreak@v0.1.1
 ```
 
 ## 세션별 모드 선택
@@ -86,18 +100,13 @@ Pi의 `openai` 공급자에서 `openai-responses` API와 기본 주소
 
 ## 업데이트 및 제거
 
-이 확장만 업데이트하려면 다음 명령을 실행하세요. 태그를 지정해 설치한 경우에는
-이 명령을 실행해도 해당 버전을 유지합니다.
+설치 방법에 맞는 명령을 사용하세요. npm 패키지 버전이나 Git 태그를 고정하면
+업데이트해도 해당 버전을 유지합니다.
 
-```bash
-pi update git:github.com/nonetype/pi-daybreak
-```
-
-확장을 제거하려면 다음 명령을 실행하세요.
-
-```bash
-pi remove git:github.com/nonetype/pi-daybreak
-```
+| 설치 방법 | 업데이트 | 제거 |
+| --- | --- | --- |
+| npm | `pi update npm:pi-daybreak` | `pi remove npm:pi-daybreak` |
+| GitHub | `pi update git:github.com/nonetype/pi-daybreak` | `pi remove git:github.com/nonetype/pi-daybreak` |
 
 업데이트하거나 제거한 뒤에는 열려 있는 Pi 세션에서 `/reload`를 실행하세요.
 

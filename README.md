@@ -13,11 +13,11 @@ If you use [pi-daybreak-param](https://github.com/MercuriusDream/pi-daybreak-par
 disable it in `pi config` first. Both extensions use the same command and request
 field.
 
-With Pi and Git installed, run this command in your terminal. Without a tag, Pi
-installs the extension from the repository's default branch.
+Install the extension from [npm](https://www.npmjs.com/package/pi-daybreak)
+in your terminal:
 
 ```bash
-pi install git:github.com/nonetype/pi-daybreak
+pi install npm:pi-daybreak
 ```
 
 Run `/reload` in any Pi session that's already open. Enter `/daybreak on` to
@@ -27,11 +27,10 @@ selection is `daybreak_blue`. Use `/new` to start a separate session in
 
 ### Pin a release
 
-To pin a version, append a [release tag](https://github.com/nonetype/pi-daybreak/releases)
-to the repository URL. For example, to install `v0.1.1`, run:
+To pin an npm release, append the version to the package name:
 
 ```bash
-pi install git:github.com/nonetype/pi-daybreak@v0.1.1
+pi install npm:pi-daybreak@0.1.1
 ```
 
 ### Try it without installing
@@ -39,7 +38,22 @@ pi install git:github.com/nonetype/pi-daybreak@v0.1.1
 Use `-e` to load the extension for one run without adding it to your Pi settings.
 
 ```bash
-pi -e git:github.com/nonetype/pi-daybreak
+pi -e npm:pi-daybreak
+```
+
+### Install from GitHub instead
+
+With Git installed, run this command to use the default branch:
+
+```bash
+pi install git:github.com/nonetype/pi-daybreak
+```
+
+To pin a [GitHub release](https://github.com/nonetype/pi-daybreak/releases),
+append its tag to the repository URL:
+
+```bash
+pi install git:github.com/nonetype/pi-daybreak@v0.1.1
 ```
 
 ## Choose a mode for the current session
@@ -89,18 +103,13 @@ If OpenAI rejects a request, the extension doesn't retry it in another mode.
 
 ## Update or remove the extension
 
-To update only this extension, run the following command. If you pinned a
-release tag, Pi keeps that version.
+Use the commands that match how you installed the extension. If you pinned
+an npm version or a Git tag, Pi keeps that version when you update.
 
-```bash
-pi update git:github.com/nonetype/pi-daybreak
-```
-
-To remove the extension, run:
-
-```bash
-pi remove git:github.com/nonetype/pi-daybreak
-```
+| Source | Update | Remove |
+| --- | --- | --- |
+| npm | `pi update npm:pi-daybreak` | `pi remove npm:pi-daybreak` |
+| GitHub | `pi update git:github.com/nonetype/pi-daybreak` | `pi remove git:github.com/nonetype/pi-daybreak` |
 
 After updating or removing the extension, run `/reload` in open Pi sessions.
 
