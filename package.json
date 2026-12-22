@@ -1,6 +1,6 @@
 {
   "name": "pi-daybreak",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Choose the OpenAI Daybreak request mode separately for each Pi session.",
   "type": "module",
   "keywords": ["pi-package"],

@@ -1,78 +1,126 @@
 # pi-daybreak
 
-Pi 세션마다 OpenAI Daybreak 모드를 따로 선택합니다. 예를 들어 같은 프로젝트에서
-세션 A는 Blue를 요청하고 세션 B는 표준 보호 설정을 요청할 수 있습니다.
-이 확장은 `~/.pi/agent/daybreak.json`을 읽거나 쓰지 않습니다.
+[한국어 README](README.ko.md)
 
-## 설치
+Choose an OpenAI Daybreak mode for each [Pi](https://pi.dev/) session. You can
+request Blue in one session and standard safeguards in another, even in the same
+project. The extension saves your choice in Pi's session history. It never reads
+or writes `~/.pi/agent/daybreak.json`.
 
-[pi-daybreak-param](https://github.com/MercuriusDream/pi-daybreak-param)을
-사용 중이라면 먼저 `pi config`에서 비활성화하세요. 두 확장이 같은 명령과
-요청 필드를 사용합니다.
+## Installation
 
-이 저장소의 루트에서 설치 없이 실행하려면 다음 명령을 사용하세요.
+If you use [pi-daybreak-param](https://github.com/MercuriusDream/pi-daybreak-param),
+disable it in `pi config` first. Both extensions use the same command and request
+field.
 
-```bash
-pi -e ./src/index.ts
-```
-
-로컬 패키지로 설치하려면 저장소 루트에서 다음 명령을 실행하세요.
+With Pi and Git installed, run this command in your terminal. Without a tag, Pi
+installs the extension from the repository's default branch.
 
 ```bash
-pi install "${PWD}"
+pi install git:github.com/nonetype/pi-daybreak
 ```
 
-열려 있는 Pi 세션에서 `/reload`를 실행하세요. 설치하면 모든 세션에서
-명령을 사용할 수 있지만, 선택한 모드는 다른 세션에 적용되지 않습니다.
+Run `/reload` in any Pi session that's already open. Enter `/daybreak on` to
+select Blue for the current session. Run `/daybreak status` to confirm that the
+selection is `daybreak_blue`. Use `/new` to start a separate session in
+`default` mode.
 
-## 세션별 모드 선택
+### Pin a release
 
-`/daybreak`로 메뉴를 열거나 다음 명령을 입력하세요. Esc로 메뉴를 닫으면
-현재 선택을 유지합니다.
+To pin a version, append a [release tag](https://github.com/nonetype/pi-daybreak/releases)
+to the repository URL. For example, to install `v0.1.1`, run:
 
-| 명령 | 현재 세션의 다음 요청 |
+```bash
+pi install git:github.com/nonetype/pi-daybreak@v0.1.1
+```
+
+### Try it without installing
+
+Use `-e` to load the extension for one run without adding it to your Pi settings.
+
+```bash
+pi -e git:github.com/nonetype/pi-daybreak
+```
+
+## Choose a mode for the current session
+
+Enter `/daybreak` to open the menu, or use a command below. Press Esc to close
+the menu without changing your selection.
+
+| Command | Action |
 | --- | --- |
-| `/daybreak on` 또는 `/daybreak daybreak_blue` | `daybreak_blue` 요청 |
-| `/daybreak daybreak_red` | `daybreak_red` 요청 |
-| `/daybreak off` 또는 `/daybreak standard` | 표준 보호 설정인 `standard` 요청 |
-| `/daybreak default` | 확장이 요청을 변경하지 않음 |
-| `/daybreak status` | 요청을 보내지 않고 현재 선택 확인 |
+| `/daybreak on` or `/daybreak daybreak_blue` | Request `daybreak_blue`. |
+| `/daybreak daybreak_red` | Request `daybreak_red`. |
+| `/daybreak off` or `/daybreak standard` | Request standard safeguards with `standard`. |
+| `/daybreak default` | Leave the request unchanged. |
+| `/daybreak status` | Show the current selection without sending a request. |
 
-`off`와 `default`는 다릅니다. `off`는 `standard`를 명시합니다. `default`는
-다른 확장이나 모델이 지정한 값을 그대로 둡니다. 기존 값이 없다면 서비스의
-기본 동작을 따릅니다.
+`off` explicitly requests `standard`. `default` preserves any value set by the
+model or another extension. If neither sets a value, the service applies its
+default.
 
-*   `/new`로 만든 세션은 `default`로 시작합니다.
-*   `/resume`과 `/reload`는 활성 분기에 마지막으로 저장한 모드를 복원합니다.
-*   `/tree`로 이동하면 해당 분기의 선택을 따릅니다. `/fork`와 `/clone`은
-    복사한 기록에 포함된 선택을 물려받고 이후에는 독립적으로 변경합니다.
-*   Pi는 첫 대화 메시지부터 세션 파일을 만듭니다. 그 전이나 `--no-session`을
-    사용할 때는 선택이 메모리에만 남습니다.
+*   `/resume` and `/reload` restore the last mode saved on the active branch.
+*   `/tree` follows the selection on the branch you switch to. A session created
+    with `/fork` or `/clone` inherits the selection in the copied history.
+    Changes in the new session don't affect the original.
+*   Pi creates a session file when you send the first message. Until then, or
+    when you use `--no-session`, the selection stays in memory only.
 
-저장된 선택을 바꾸지 않고 시작할 때만 모드를 지정할 수도 있습니다.
+To start Pi with a temporary mode without changing your saved selection, run:
 
 ```bash
 pi --daybreak-cyber daybreak_blue
 ```
 
-이 옵션은 `default`, `standard`, `daybreak_blue`, `daybreak_red`를 받습니다.
-명령으로 모드를 선택하거나 확장을 다시 로드하거나 다른 세션으로 전환하면
-임시 선택이 끝납니다.
+The flag accepts `default`, `standard`, `daybreak_blue`, and `daybreak_red`.
+The override ends when you select a mode with `/daybreak`, reload the extension,
+or switch sessions.
 
-## 적용 범위
+## Supported requests
 
-Pi의 `openai` 공급자에서 `openai-responses` API와 기본 주소
-`https://api.openai.com/v1`을 사용하는 요청에만 `access_programs.cyber`를
-설정합니다. `openai-codex`, 프록시, 다른 공급자에서는 선택이 비활성화됩니다.
+The extension sets `access_programs.cyber` only for Pi's `openai` provider
+using the `openai-responses` API at `https://api.openai.com/v1`. The selection
+is inactive for `openai-codex`, proxies, and other providers.
 
-하단 상태 표시줄은 요청한 모드를 보여 줍니다. 실제 사용 권한과 모델 호환성은
-[OpenAI Daybreak 정책](https://developers.openai.com/api/docs/guides/daybreak)에
-따릅니다. 확장은 거절된 요청을 다른 모드로 다시 보내지 않습니다.
+The status bar shows the mode you requested. OpenAI determines account access
+and model compatibility as described in the
+[Daybreak guide](https://developers.openai.com/api/docs/guides/daybreak).
+If OpenAI rejects a request, the extension doesn't retry it in another mode.
 
-## 개발 및 검증
+## Update or remove the extension
 
-Pi 1.11.0과 Node.js 26에서 검증했습니다. 개발 의존성을 설치한 뒤 다음 명령으로
-타입과 동작을 확인하세요.
+To update only this extension, run the following command. If you pinned a
+release tag, Pi keeps that version.
+
+```bash
+pi update git:github.com/nonetype/pi-daybreak
+```
+
+To remove the extension, run:
+
+```bash
+pi remove git:github.com/nonetype/pi-daybreak
+```
+
+After updating or removing the extension, run `/reload` in open Pi sessions.
+
+## Development and testing
+
+If you've cloned the repository, run the extension from the repository root:
+
+```bash
+pi -e ./src/index.ts
+```
+
+To use your local changes across sessions, install the package from the same
+directory:
+
+```bash
+pi install "${PWD}"
+```
+
+The extension was tested with Pi 1.11.0 and Node.js 26. To install development
+dependencies, check types, and run the integration tests, run:
 
 ```bash
 npm ci
@@ -80,5 +128,6 @@ npm run typecheck
 npm test
 ```
 
-[통합 테스트](tests/daybreak.test.ts)는 Pi SDK로 세션을 만들고 HTTP 전송을
-모의 처리해 요청 본문과 세션 복원을 확인합니다. 실제 API 키는 필요하지 않습니다.
+The [integration tests](tests/daybreak.test.ts) create sessions with the Pi SDK
+and mock HTTP requests to check request bodies and session restoration. You
+don't need a real API key.
